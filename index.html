@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Music</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d0d0d;
+      color: #f0f0f0;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+      color: #1db954;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab {
+      padding: 0.5rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid #333;
+      background: transparent;
+      color: #888;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab.active {
+      background: #1db954;
+      border-color: #1db954;
+      color: #000;
+      font-weight: 600;
+    }
+
+    .tab:hover:not(.active) {
+      border-color: #555;
+      color: #f0f0f0;
+    }
+
+    /* Panels */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Playlist grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: #242424;
+    }
+
+    .card img, .card .no-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .no-img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: #2a2a2a;
+    }
+
+    .card-body { padding: 0.75rem; }
+
+    .card-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: #888;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-tracks { font-size: 0.72rem; color: #1db954; }
+
+    /* Album list */
+    .album-list {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .album-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      background: #1a1a1a;
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .album-row:hover { background: #242424; }
+
+    .album-year {
+      font-size: 0.8rem;
+      color: #1db954;
+      font-weight: 600;
+      min-width: 2.5rem;
+    }
+
+    .album-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .album-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .album-artist {
+      font-size: 0.8rem;
+      color: #888;
+    }
+
+    .album-arrow {
+      color: #444;
+      font-size: 1rem;
+      transition: color 0.15s ease;
+    }
+
+    .album-row:hover .album-arrow { color: #1db954; }
+
+    .divider {
+      text-align: center;
+      padding: 0.75rem 0;
+      color: #555;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Music</h1>
+  <p class="subtitle">Click anything to open in Spotify</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('playlists', this)">Playlists</button>
+    <button class="tab" onclick="showTab('albums', this)">Favorite Albums</button>
+  </div>
+
+  <div id="playlists" class="panel active">
+    <div class="grid">
+
+    <a class="card" href="https://open.spotify.com/playlist/4FudqkcMBMyInGTjuEAAkK" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e0283a6d3ee54f775793ac5a137ab67616d00001e029ad658f30762d27848a100d9ab67616d00001e02a2ee1e020a90f14fbde93828ab67616d00001e02f4d933675ac8f809344efad1" alt="Favorites of 2025" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2025</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/3zKbzg1hwhzuDzU6eWoSK5" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e024d619f0cb4cc35d7b0fa02a8ab67616d00001e02b4601342fe5ec26948863b5eab67616d00001e02c717dc8d4cfad6455aae04ccab67616d00001e02fdcdd34e15629fb790847b35" alt="Favorites of 2024" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2024</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/4lhYHKRGm7AADFTGPsfXnX" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e024488cfbaca363468bd7ae7e1ab67616d00001e025cb25df31fe02753e4771d33ab67616d00001e028bc1f8f56f43c4def80323d5ab67616d00001e02eac177fbaf903882d967c02b" alt="Favorites of 2023" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2023</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/1KyCnhNbCLe0isxF8BWydT" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e027fc34ef7cb080a44490ff5f4ab67616d00001e0290cd5ef3c0d264115d0f32f0ab67616d00001e02c25cc602a4d30b2c77f8d7f8ab67616d00001e02f5ce69fef1fce192b032af91" alt="Favorites of 2022" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2022</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/3zxEfVB3ylm0kP3aONqHSQ" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e021a190ac4c0566b4b97929baeab67616d00001e02310fce91119d34ecec9aaae5ab67616d00001e0231fea4092b9a4e871b99467cab67616d00001e02f2938e576f31accaa6982203" alt="Favorites of 2021" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2021</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/30YGEg2BRhrMSbAAIn8gQu" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e0283ce8e2eb890fa3c8f434da8ab67616d00001e02aba80c1c6d32dd9451291254ab67616d00001e02e67e7d3c98412bcddf759711ab67616d00001e02fc671bd4e045e9cd2d2e1adf" alt="Favorites of 2020" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2020</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/5DEvNUno1rBtA18Mn3EVbQ" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e025fd7a2720ee2a46195c2d7ebab67616d00001e02b21cc252e8f24601c897e3e3ab67616d00001e02cdee4da86b9c827f805f9d39ab67616d00001e02eb6e9e34f6eee1fb4d54747e" alt="Favorites of 2019" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2019</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/4pn7UttWzI7ZcAAnN6o9v7" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e0231972ef9827fbbb03ea6d870ab67616d00001e02880401cd3341ce769bb3236fab67616d00001e02bf944a9abec9f464894d49f1ab67616d00001e02e4798b09128c552ac76ea52b" alt="Favorites of 2018" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2018</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/6mZAYRh2PZ4TPQkfqeI2R5" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e021c206ec7d2003d58f32d47bfab67616d00001e02276f184287084a44d36a6a6dab67616d00001e027b5488ed7cef3d439767ed89ab67616d00001e02f08bc09a46e0111fcb64358f" alt="Favorites of 2017" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2017</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/5lLxD0CWvGqfcBoX09kZb6" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e02374942979ec6d4c15bcb41faab67616d00001e0242adbfa4d978cea426cdde7cab67616d00001e02c35acb6e1d5aa5c4c9763d8dab67616d00001e02d5ebd541879361d123b8794e" alt="Favorites of 2016" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2016</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/3GOZyLeAWUmrS947RJqyJJ" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e0235cee754382028abbaac7753ab67616d00001e02438eaef640bd7bbd5df6763bab67616d00001e025d34e20a5f7262af4f0756b4ab67616d00001e02ad27454393d698713ea25886" alt="Favorites of 2015" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2015</div>
+
+
+      </div>
+    </a>
+
+    <a class="card" href="https://open.spotify.com/playlist/0OBRmqzUdTJDXh5YuGAZ5g" target="_blank" rel="noopener">
+      <img src="https://mosaic.scdn.co/640/ab67616d00001e024849278ce9876ebea7353d66ab67616d00001e0280a2dfa51558c80bf866342dab67616d00001e0280d52f2a9a3fdae1505f3b7eab67616d00001e02a3bee894fd7f099c754daca5" alt="Favorites of 2014" />
+      <div class="card-body">
+        <div class="card-name">Favorites of 2014</div>
+
+
+      </div>
+    </a>
+
+    </div>
+  </div>
+
+  <div id="albums" class="panel">
+    <div class="album-list">
+
+    <a class="album-row" href="https://open.spotify.com/album/6sWgSbyVRgGCdRM2dQtut6" target="_blank" rel="noopener">
+      <span class="album-year">2025</span>
+      <span class="album-info">
+        <span class="album-title">The Yips</span>
+        <span class="album-artist">Petey USA</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/40hEeqidvpcsJrUqYN4jTL" target="_blank" rel="noopener">
+      <span class="album-year">2024</span>
+      <span class="album-info">
+        <span class="album-title">Michigander</span>
+        <span class="album-artist">Michigander</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/7qRGXXKa5br95Ao9n7mhWK" target="_blank" rel="noopener">
+      <span class="album-year">2023</span>
+      <span class="album-info">
+        <span class="album-title">Hello My Beautiful World</span>
+        <span class="album-artist">Holy Holy</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/5IBX9xg8sHWHf3L5a3QvrE" target="_blank" rel="noopener">
+      <span class="album-year">2022</span>
+      <span class="album-info">
+        <span class="album-title">Hawaii</span>
+        <span class="album-artist">Pete Yorn</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/6hlXrXeAAxPOZ4y5lonxiQ" target="_blank" rel="noopener">
+      <span class="album-year">2021</span>
+      <span class="album-info">
+        <span class="album-title">A Pillar of Salt</span>
+        <span class="album-artist">Noah Gundersen</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+<div class="divider"><span>— Record Player Purchased —</span></div>
+
+    <a class="album-row" href="https://open.spotify.com/album/71n99l4dcxH3plYO9Ev2tj" target="_blank" rel="noopener">
+      <span class="album-year">2020</span>
+      <span class="album-info">
+        <span class="album-title">I Love You. It's a Fever Dream.</span>
+        <span class="album-artist">The Tallest Man on Earth</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/4UGUJOgcTFGVA2ki2fFByI" target="_blank" rel="noopener">
+      <span class="album-year">2019</span>
+      <span class="album-info">
+        <span class="album-title">So That You Might Hear Me</span>
+        <span class="album-artist">Bear's Den</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/2oiJM8vFGpxrtGtFfJWhJv" target="_blank" rel="noopener">
+      <span class="album-year">2018</span>
+      <span class="album-info">
+        <span class="album-title">Vide Noir</span>
+        <span class="album-artist">Lord Huron</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/26hqnB0XF1ZFc31zY6NAgf" target="_blank" rel="noopener">
+      <span class="album-year">2017</span>
+      <span class="album-info">
+        <span class="album-title">Near to the Wild Heart of Life</span>
+        <span class="album-artist">Japandroids</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/5aTi7ohSTsXwUlPiU2ryUJ" target="_blank" rel="noopener">
+      <span class="album-year">2016</span>
+      <span class="album-info">
+        <span class="album-title">ArrangingTime</span>
+        <span class="album-artist">Pete Yorn</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/2u9iJU1eeLy4QOx6SkMsLM" target="_blank" rel="noopener">
+      <span class="album-year">2015</span>
+      <span class="album-info">
+        <span class="album-title">You Haunt Me</span>
+        <span class="album-artist">Sir Sly</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+
+    <a class="album-row" href="https://open.spotify.com/album/3ONJjDwTTqlMeq9RBatWFk" target="_blank" rel="noopener">
+      <span class="album-year">2014</span>
+      <span class="album-info">
+        <span class="album-title">Strange Desire</span>
+        <span class="album-artist">Bleachers</span>
+      </span>
+      <span class="album-arrow">↗</span>
+    </a>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
